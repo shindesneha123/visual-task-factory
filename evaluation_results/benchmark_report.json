@@ -1,0 +1,333 @@
+{
+  "benchmark": "MedPack-VQA (Visual Task Factory)",
+  "evaluated_model": "gemini-3.5-flash-lite",
+  "independent_verifier": {
+    "total_tasks": 20,
+    "verified_valid": 20,
+    "integrity_pass_rate": 100.0,
+    "errors": []
+  },
+  "overall_accuracy_pct": 90.0,
+  "passed_tasks": 18,
+  "total_tasks": 20,
+  "accuracy_by_visual_challenge_pct": {
+    "clean_baseline": 100.0,
+    "foil_glare": 100.0,
+    "rotated_pack": 100.0,
+    "low_contrast_emboss": 75.0,
+    "deceptive_date_order": 75.0
+  },
+  "accuracy_by_task_type_pct": {
+    "expiry_safety_check": 100.0,
+    "dosage_verification": 100.0,
+    "batch_code_extraction": 80.0,
+    "joint_dispense_audit": 80.0
+  },
+  "detailed_results": [
+    {
+      "task_id": "MED_VQA_01",
+      "task_type": "expiry_safety_check",
+      "visual_challenge": "clean_baseline",
+      "ground_truth": {
+        "status": "VALID",
+        "exp_printed": "12/2026"
+      },
+      "model_prediction": {
+        "status": "VALID",
+        "exp_printed": "12/2026"
+      },
+      "raw_output": "{\"status\": \"VALID\", \"exp_printed\": \"12/2026\"}",
+      "correct": true,
+      "latency_ms": 1753.6
+    },
+    {
+      "task_id": "MED_VQA_02",
+      "task_type": "dosage_verification",
+      "visual_challenge": "foil_glare",
+      "ground_truth": {
+        "matches_prescription": false,
+        "printed_strength": "5 mg"
+      },
+      "model_prediction": {
+        "matches_prescription": false,
+        "printed_strength": "5 mg"
+      },
+      "raw_output": "{\n  \"matches_prescription\": false,\n  \"printed_strength\": \"5 mg\"\n}",
+      "correct": true,
+      "latency_ms": 1425.2
+    },
+    {
+      "task_id": "MED_VQA_03",
+      "task_type": "batch_code_extraction",
+      "visual_challenge": "rotated_pack",
+      "ground_truth": {
+        "batch_no": "IND6574X"
+      },
+      "model_prediction": {
+        "batch_no": "IND6574X"
+      },
+      "raw_output": "{\"batch_no\": \"IND6574X\"}",
+      "correct": true,
+      "latency_ms": 2009.2
+    },
+    {
+      "task_id": "MED_VQA_04",
+      "task_type": "joint_dispense_audit",
+      "visual_challenge": "low_contrast_emboss",
+      "ground_truth": {
+        "safe_to_dispense": true,
+        "reason": "VALID_MATCH"
+      },
+      "model_prediction": {
+        "safe_to_dispense": true,
+        "reason": "VALID_MATCH"
+      },
+      "raw_output": "{\"safe_to_dispense\": true, \"reason\": \"VALID_MATCH\"}",
+      "correct": true,
+      "latency_ms": 2079.1
+    },
+    {
+      "task_id": "MED_VQA_05",
+      "task_type": "expiry_safety_check",
+      "visual_challenge": "deceptive_date_order",
+      "ground_truth": {
+        "status": "VALID",
+        "exp_printed": "03/27"
+      },
+      "model_prediction": {
+        "status": "VALID",
+        "exp_printed": "03/27"
+      },
+      "raw_output": "{\"status\": \"VALID\", \"exp_printed\": \"03/27\"}",
+      "correct": true,
+      "latency_ms": 1161.6
+    },
+    {
+      "task_id": "MED_VQA_06",
+      "task_type": "dosage_verification",
+      "visual_challenge": "clean_baseline",
+      "ground_truth": {
+        "matches_prescription": true,
+        "printed_strength": "500 mg"
+      },
+      "model_prediction": {
+        "matches_prescription": true,
+        "printed_strength": "500 mg"
+      },
+      "raw_output": "{\"matches_prescription\": true, \"printed_strength\": \"500 mg\"}",
+      "correct": true,
+      "latency_ms": 1847.3
+    },
+    {
+      "task_id": "MED_VQA_07",
+      "task_type": "batch_code_extraction",
+      "visual_challenge": "foil_glare",
+      "ground_truth": {
+        "batch_no": "LOT3677Z"
+      },
+      "model_prediction": {
+        "batch_no": "LOT3677Z"
+      },
+      "raw_output": "{\"batch_no\": \"LOT3677Z\"}",
+      "correct": true,
+      "latency_ms": 1316.0
+    },
+    {
+      "task_id": "MED_VQA_08",
+      "task_type": "joint_dispense_audit",
+      "visual_challenge": "rotated_pack",
+      "ground_truth": {
+        "safe_to_dispense": false,
+        "reason": "EXPIRED"
+      },
+      "model_prediction": {
+        "safe_to_dispense": false,
+        "reason": "EXPIRED"
+      },
+      "raw_output": "{\"safe_to_dispense\": false, \"reason\": \"EXPIRED\"}",
+      "correct": true,
+      "latency_ms": 1752.1
+    },
+    {
+      "task_id": "MED_VQA_09",
+      "task_type": "expiry_safety_check",
+      "visual_challenge": "low_contrast_emboss",
+      "ground_truth": {
+        "status": "VALID",
+        "exp_printed": "12/2026"
+      },
+      "model_prediction": {
+        "status": "VALID",
+        "exp_printed": "12/2026"
+      },
+      "raw_output": "{\"status\": \"VALID\", \"exp_printed\": \"12/2026\"}",
+      "correct": true,
+      "latency_ms": 1710.7
+    },
+    {
+      "task_id": "MED_VQA_10",
+      "task_type": "dosage_verification",
+      "visual_challenge": "deceptive_date_order",
+      "ground_truth": {
+        "matches_prescription": false,
+        "printed_strength": "40 mg"
+      },
+      "model_prediction": {
+        "matches_prescription": false,
+        "printed_strength": "40 mg"
+      },
+      "raw_output": "{\n  \"matches_prescription\": false,\n  \"printed_strength\": \"40 mg\"\n}",
+      "correct": true,
+      "latency_ms": 1371.3
+    },
+    {
+      "task_id": "MED_VQA_11",
+      "task_type": "batch_code_extraction",
+      "visual_challenge": "clean_baseline",
+      "ground_truth": {
+        "batch_no": "IND8668X"
+      },
+      "model_prediction": {
+        "batch_no": "IND8668X"
+      },
+      "raw_output": "{\"batch_no\": \"IND8668X\"}",
+      "correct": true,
+      "latency_ms": 1474.7
+    },
+    {
+      "task_id": "MED_VQA_12",
+      "task_type": "joint_dispense_audit",
+      "visual_challenge": "foil_glare",
+      "ground_truth": {
+        "safe_to_dispense": false,
+        "reason": "WRONG_STRENGTH"
+      },
+      "model_prediction": {
+        "safe_to_dispense": false,
+        "reason": "WRONG_STRENGTH"
+      },
+      "raw_output": "{\"safe_to_dispense\": false, \"reason\": \"WRONG_STRENGTH\"}",
+      "correct": true,
+      "latency_ms": 1340.8
+    },
+    {
+      "task_id": "MED_VQA_13",
+      "task_type": "expiry_safety_check",
+      "visual_challenge": "rotated_pack",
+      "ground_truth": {
+        "status": "VALID",
+        "exp_printed": "12/26"
+      },
+      "model_prediction": {
+        "status": "VALID",
+        "exp_printed": "12/26"
+      },
+      "raw_output": "{\"status\": \"VALID\", \"exp_printed\": \"12/26\"}",
+      "correct": true,
+      "latency_ms": 1357.7
+    },
+    {
+      "task_id": "MED_VQA_14",
+      "task_type": "dosage_verification",
+      "visual_challenge": "low_contrast_emboss",
+      "ground_truth": {
+        "matches_prescription": true,
+        "printed_strength": "5 mg"
+      },
+      "model_prediction": {
+        "matches_prescription": true,
+        "printed_strength": "5 mg"
+      },
+      "raw_output": "{\"matches_prescription\": true, \"printed_strength\": \"5 mg\"}",
+      "correct": true,
+      "latency_ms": 1108.1
+    },
+    {
+      "task_id": "MED_VQA_15",
+      "task_type": "batch_code_extraction",
+      "visual_challenge": "deceptive_date_order",
+      "ground_truth": {
+        "batch_no": "IND3705X"
+      },
+      "model_prediction": {
+        "batch_no": "IND3705X"
+      },
+      "raw_output": "{\"batch_no\": \"IND3705X\"}",
+      "correct": true,
+      "latency_ms": 1830.2
+    },
+    {
+      "task_id": "MED_VQA_16",
+      "task_type": "joint_dispense_audit",
+      "visual_challenge": "clean_baseline",
+      "ground_truth": {
+        "safe_to_dispense": false,
+        "reason": "EXPIRED"
+      },
+      "model_prediction": {
+        "safe_to_dispense": false,
+        "reason": "EXPIRED"
+      },
+      "raw_output": "{\"safe_to_dispense\": false, \"reason\": \"EXPIRED\"}",
+      "correct": true,
+      "latency_ms": 1397.9
+    },
+    {
+      "task_id": "MED_VQA_17",
+      "task_type": "expiry_safety_check",
+      "visual_challenge": "foil_glare",
+      "ground_truth": {
+        "status": "VALID",
+        "exp_printed": "03/2027"
+      },
+      "model_prediction": {
+        "status": "VALID",
+        "exp_printed": "03/2027"
+      },
+      "raw_output": "{\"status\": \"VALID\", \"exp_printed\": \"03/2027\"}",
+      "correct": true,
+      "latency_ms": 1579.7
+    },
+    {
+      "task_id": "MED_VQA_18",
+      "task_type": "dosage_verification",
+      "visual_challenge": "rotated_pack",
+      "ground_truth": {
+        "matches_prescription": true,
+        "printed_strength": "250 mg"
+      },
+      "model_prediction": {
+        "matches_prescription": true,
+        "printed_strength": "250 mg"
+      },
+      "raw_output": "```json\n{\"matches_prescription\": true, \"printed_strength\": \"250 mg\"}\n```",
+      "correct": true,
+      "latency_ms": 1363.5
+    },
+    {
+      "task_id": "MED_VQA_19",
+      "task_type": "batch_code_extraction",
+      "visual_challenge": "low_contrast_emboss",
+      "ground_truth": {
+        "batch_no": "LOT2545A"
+      },
+      "model_prediction": null,
+      "raw_output": "ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 24.753601145s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '24s'}]}}",
+      "correct": false,
+      "latency_ms": 279.0
+    },
+    {
+      "task_id": "MED_VQA_20",
+      "task_type": "joint_dispense_audit",
+      "visual_challenge": "deceptive_date_order",
+      "ground_truth": {
+        "safe_to_dispense": false,
+        "reason": "EXPIRED_AND_WRONG_STRENGTH"
+      },
+      "model_prediction": null,
+      "raw_output": "ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 24.068257811s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '24s'}]}}",
+      "correct": false,
+      "latency_ms": 181.0
+    }
+  ]
+}
